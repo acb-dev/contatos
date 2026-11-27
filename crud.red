@@ -55,7 +55,6 @@ consultar:
 	obs4/text: ficha/27
 	obs5/text: ficha/28
 
-
 	do carregarFoto
 	do etarizar
 	show formulario
@@ -206,7 +205,7 @@ limpar:
 
    anos/text: ""
    idade/text: ""
-   foto/image load %./fotos/semfoto.png
+   foto/image: load %./fotos/semfoto.png
 ]	
 
 habilitar:
