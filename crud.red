@@ -55,8 +55,8 @@ consultar:
 	obs4/text: ficha/27
 	obs5/text: ficha/28
 
-	do carregarFoto
 	do etarizar
+	do carregarFoto
 	show formulario
 ]
 
