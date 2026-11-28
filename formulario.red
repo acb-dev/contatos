@@ -15,7 +15,7 @@ formulario: layout [
     button "<< Primeiro" [navegar 1]
     button "< Anterior"  [quit]
     button "Próximo >"   [quit]
-    button "Último >>"   [quit]
+    button "Último >>"   [navegar "u"]
     button "Excluir"     [do excluir]
     button "Imprimir"    [quit]
     button "Listar"      [quit]

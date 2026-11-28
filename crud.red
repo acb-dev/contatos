@@ -293,9 +293,6 @@ carregarRegistro:
 	show formulario
 ]
 
-
-
-
 carregarFoto:
 [
 nomeFoto: rejoin [ "./fotos/" ficha/4 ".png"]
@@ -307,27 +304,33 @@ either exists? to-file nomeFoto
 foto/image: fotoCarregar
 ]
 
-
-
-
-
-
 navegar: func [x]
 [
 
-nregistros: read/lines %./cfg/indice.cfg
+nRegistros: read/lines %./cfg/indice.cfg
+
 
 switch x
 [
 	1
 		[
-			ncampos: split nregistros/1 "|"
-			primeiroRegistro: ncampos/3
-			ficha: load to-file rejoin["./reg/" ncampos/3 ".ficha"]
+			nCampos: split pick nRegistros 1 "|"
+			primeiroRegistro: nCampos/3
+			ficha: load to-file rejoin["./reg/" nCampos/3 ".ficha"]
 			do carregarRegistro
 		]
+	"u"
+		[
+			nUltimo: length? nRegistros
+			nCampos: split pick nRegistros nUltimo "|"
+			ultimoRegistro: nCampos/3
+			ficha: load to-file rejoin["./reg/" nCampos/3 ".ficha"]
+			do carregarRegistro
+		]
+
 ]
 
+do desabilitar
 
 
 ]
