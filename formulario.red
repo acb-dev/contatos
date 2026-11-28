@@ -262,7 +262,7 @@ formulario: layout [
 		
 		on-key-down: func [face [object!] event [event!]] [
 			
-		if	event/key = 'F1         [browse https://www.acbdev.dev.br]
+		if	event/key = 'F1         [browse %ajuda.html]
         if	event/key = 'F2         [browse https://www.acbdev.dev.br]
         if	event/key = 'insert     [novo]       
 	]]	
