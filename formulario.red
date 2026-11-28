@@ -12,7 +12,7 @@ formulario: layout [
     button "Procurar"    [quit]
     button "Editar"      [do editar]
     button "Gravar"      [do gravar]
-    button "<< Primeiro" [quit]
+    button "<< Primeiro" [navegar 1]
     button "< Anterior"  [quit]
     button "Próximo >"   [quit]
     button "Último >>"   [quit]

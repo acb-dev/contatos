@@ -3,7 +3,6 @@ Red [ ]
 novo:
 [
 	eNovo: true
-	temFoto: false
 	titulo/text: "Cadastre o novo contato"
 	do limpar
 	numRegistro/text: to-string do numerar
@@ -18,45 +17,8 @@ consultar:
 
 	do limpar
 	do desabilitar
-
 	ficha: load request-file/title/file/filter "Escolha o contato" %"./reg/" [ "Contatos" "*.ficha"]
-
-	case
-	[
-		ficha/5 = "M" masculino/data: true
-		ficha/5 = "F" feminino/data:  true
-	]
-
-	numRegistro/text: ficha/1
-	chavePrimaria/text: ficha/2
-	apelido/text: ficha/3
-	nome/text: ficha/4
-	diaNasc/text: ficha/6
-	mesNasc/text: ficha/7
-	anoNasc/text: ficha/8
-	naturalidade/text: ficha/9
-	ufn/text: ficha/10
-	ddd/text: ficha/11
-	telefone1/text: ficha/12
-	telefone2/text: ficha/13
-	email/text: ficha/14
-	tipo/text: ficha/15
-	rua/text: ficha/16
-	numero/text: ficha/17
-	complemento/text: ficha/18
-	bairro/text: ficha/19
-	cidade/text: ficha/20
-	uf/text: ficha/21
-	cep1/text: ficha/22
-	cep2/text: ficha/23
-	obs1/text: ficha/24
-	obs2/text: ficha/25
-	obs3/text: ficha/26
-	obs4/text: ficha/27
-	obs5/text: ficha/28
-	do etarizar
-	do carregarFoto
-	show formulario
+	do carregarRegistro
 ]
 
 gravar:
@@ -124,7 +86,6 @@ gravar:
  		   xobs3
 		   xobs4
 		   xobs5
-		   temFoto
 		]
 
 
@@ -291,6 +252,50 @@ fotografar:
    temFoto: true   
 ]
 
+
+carregarRegistro:
+[
+	case
+	[
+		ficha/5 = "M" masculino/data: true
+		ficha/5 = "F" feminino/data:  true
+	]
+
+	numRegistro/text: ficha/1
+	chavePrimaria/text: ficha/2
+	apelido/text: ficha/3
+	nome/text: ficha/4
+	diaNasc/text: ficha/6
+	mesNasc/text: ficha/7
+	anoNasc/text: ficha/8
+	naturalidade/text: ficha/9
+	ufn/text: ficha/10
+	ddd/text: ficha/11
+	telefone1/text: ficha/12
+	telefone2/text: ficha/13
+	email/text: ficha/14
+	tipo/text: ficha/15
+	rua/text: ficha/16
+	numero/text: ficha/17
+	complemento/text: ficha/18
+	bairro/text: ficha/19
+	cidade/text: ficha/20
+	uf/text: ficha/21
+	cep1/text: ficha/22
+	cep2/text: ficha/23
+	obs1/text: ficha/24
+	obs2/text: ficha/25
+	obs3/text: ficha/26
+	obs4/text: ficha/27
+	obs5/text: ficha/28
+	do etarizar
+	do carregarFoto
+	show formulario
+]
+
+
+
+
 carregarFoto:
 [
 nomeFoto: rejoin [ "./fotos/" ficha/4 ".png"]
@@ -300,4 +305,29 @@ either exists? to-file nomeFoto
 [fotoCarregar: make image! load %./fotos/semfoto.png]
 
 foto/image: fotoCarregar
+]
+
+
+
+
+
+
+navegar: func [x]
+[
+
+nregistros: read/lines %./cfg/indice.cfg
+
+switch x
+[
+	1
+		[
+			ncampos: split nregistros/1 "|"
+			primeiroRegistro: ncampos/3
+			ficha: load to-file rejoin["./reg/" ncampos/3 ".ficha"]
+			do carregarRegistro
+		]
+]
+
+
+
 ]
