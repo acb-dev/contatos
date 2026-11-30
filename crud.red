@@ -309,22 +309,35 @@ navegar: func [x]
 
 nRegistros: read/lines %./cfg/indice.cfg
 
-
 switch x
 [
 	1
-		[
-			nCampos: split pick nRegistros 1 "|"
-			primeiroRegistro: nCampos/3
+		[			
+			nCampos: split first nRegistros "|"
 			ficha: load to-file rejoin["./reg/" nCampos/3 ".ficha"]
+			indice: to-integer nCampos/1
 			do carregarRegistro
 		]
-	"u"
+	2
 		[
-			nUltimo: length? nRegistros
-			nCampos: split pick nRegistros nUltimo "|"
-			ultimoRegistro: nCampos/3
+			nCampos: split pick nRegistros (indice - 1) "|"
 			ficha: load to-file rejoin["./reg/" nCampos/3 ".ficha"]
+			indice: to-integer nCampos/1
+			do carregarRegistro
+		]
+	3
+		[					
+			nCampos: split pick nRegistros (indice + 1) "|"
+			ficha: load to-file rejoin["./reg/" nCampos/3 ".ficha"]
+			indice: to-integer nCampos/1
+			do carregarRegistro
+		]	
+	4
+		[
+			nRegistros: head nRegistros			
+			nCampos: split last nRegistros "|"
+			ficha: load to-file rejoin["./reg/" nCampos/3 ".ficha"]
+			indice: to-integer nCampos/1
 			do carregarRegistro
 		]
 
