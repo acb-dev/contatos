@@ -29,6 +29,44 @@ chavear: [
 
 etarizar:
 [
+
+dd:   diaNasc/text
+mm:   mesNasc/text
+aaaa: anoNasc/text
+
+
+
+either any [dd = "" dd = "0" mm = "" mm = "0" aaaa = "" aaaa = "0"]
+
+[
+    idade/text: ""
+]
+
+[
+dd:   to-integer diaNasc/text
+mm:   to-integer mesNasc/text
+aaaa: to-integer anoNasc/text
+
+diaAtual: now/day
+mesAtual: now/month
+anoAtual: now/year
+
+anosDeVida: anoAtual - aaaa
+
+either mesAtual < mm
+[anosDeVida: anosDeVida - 1]
+[either mesAtual = mm
+    [if diaAtual < dd [anosDeVida: anosDeVida - 1]]
+    [anosDeVida: anosDeVida]
+]
+
+idade/text: to-string anosDeVida
+anos/text: "anos"
+]
+]
+
+etarizar2:
+[
 dd:   to-integer diaNasc/text
 mm:   to-integer mesNasc/text
 aaaa: to-integer anoNasc/text
@@ -54,6 +92,6 @@ either mesAtual < mm
 ]
 
 idade/text: to-string anosDeVida
-anos/text: " anos"
+anos/text: "anos"
 ]
 ]

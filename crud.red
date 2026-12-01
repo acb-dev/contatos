@@ -25,11 +25,15 @@ gravar:
 [
 	nomeArquivo: rejoin ["./reg/"nome/text".ficha"]
 
-	sexo:   case
+	xsexo:   case
 			[
 				masculino/data = true "M"
 				feminino/data  = true "F"
 			]
+
+    if diaNasc/text = " " [diaNasc/text: none]
+    if mesNasc/text = " " [mesNasc/text: none]
+    if anoNasc/text = " " [anoNasc/text: none]
 
 	xdiaNasc:       either diaNasc/text         = none              ["0"]                 [diaNasc/text]
 	xmesNasc:       either mesNasc/text         = none              ["0"]                 [mesNasc/text]
@@ -58,36 +62,35 @@ gravar:
 
 	registro: reduce
 		[
-		   numRegistro/text
-		   chavePrimaria/text
-		   xapelido
-		   nome/text
-		   sexo
-		   xdiaNasc
-		   xmesNasc
-		   xanoNasc
-		   xnaturalidade
-		   xufn
-		   xddd
-		   xtelefone1
-		   xtelefone2
-		   xemail
-		   xtipo
-		   xrua
-		   xnumero
-		   xcomplemento
-		   xbairro
-		   xcidade
-		   xuf
-		   xcep1
-		   xcep2
-		   xobs1
-		   xobs2
- 		   xobs3
-		   xobs4
-		   xobs5
+		  numRegistro/text
+		  chavePrimaria/text
+		  xapelido
+		  nome/text
+		  xsexo
+		  xdiaNasc
+		  xmesNasc
+		  xanoNasc
+		  xnaturalidade
+		  xufn
+		  xddd
+		  xtelefone1
+		  xtelefone2
+		  xemail
+		  xtipo
+		  xrua
+		  xnumero
+		  xcomplemento
+		  xbairro
+		  xcidade
+		  xuf
+		  xcep1
+		  xcep2
+		  xobs1
+		  xobs2
+ 		  xobs3
+		  xobs4
+		  xobs5
 		]
-
 
 	indice:
 		rejoin
@@ -166,7 +169,7 @@ limpar:
    anos/text: ""
    idade/text: ""
    foto/image: load %./fotos/semfoto.png
-]	
+]
 
 habilitar:
 [ 	 		   
@@ -200,7 +203,7 @@ habilitar:
 
 desabilitar:
 [
-	apelido/enabled?: false			   
+	apelido/enabled?: false
 	nome/enabled?: false 
 	masculino/enabled?: false
 	feminino/enabled?: false
@@ -290,12 +293,11 @@ carregarRegistro:
 	obs5/text: ficha/28
 	do etarizar
 	do carregarFoto
-	show formulario
 ]
 
 carregarFoto:
 [
-nomeFoto: rejoin [ "./fotos/" ficha/4 ".png"]
+nomeFoto: rejoin ["./fotos/" ficha/4 ".png"]
 
 either exists? to-file nomeFoto
 [fotoCarregar: make image! load to-file nomeFoto]
@@ -306,7 +308,6 @@ foto/image: fotoCarregar
 
 navegar: func [x]
 [
-
 nRegistros: read/lines %./cfg/indice.cfg
 
 switch x
@@ -315,35 +316,30 @@ switch x
 		[			
 			nCampos: split first nRegistros "|"
 			ficha: load to-file rejoin["./reg/" nCampos/3 ".ficha"]
-			indice: to-integer nCampos/1
+			ponteiro: to-integer nCampos/1
 			do carregarRegistro
 		]
 	2
 		[
-			nCampos: split pick nRegistros (indice - 1) "|"
+			nCampos: split pick nRegistros (ponteiro - 1) "|"
 			ficha: load to-file rejoin["./reg/" nCampos/3 ".ficha"]
-			indice: to-integer nCampos/1
+			ponteiro: to-integer nCampos/1
 			do carregarRegistro
 		]
 	3
 		[					
-			nCampos: split pick nRegistros (indice + 1) "|"
+			nCampos: split pick nRegistros (ponteiro + 1) "|"
 			ficha: load to-file rejoin["./reg/" nCampos/3 ".ficha"]
-			indice: to-integer nCampos/1
+			ponteiro: to-integer nCampos/1
 			do carregarRegistro
 		]	
 	4
 		[
-			nRegistros: head nRegistros			
 			nCampos: split last nRegistros "|"
 			ficha: load to-file rejoin["./reg/" nCampos/3 ".ficha"]
-			indice: to-integer nCampos/1
+			ponteiro: to-integer nCampos/1
 			do carregarRegistro
 		]
-
 ]
-
 do desabilitar
-
-
 ]

@@ -47,8 +47,6 @@ formulario: layout [
     anoNasc: field 40
         on-enter [
         do etarizar
-        ;idade/text: to-string etarizar to-integer diaNasc/text to-integer mesNasc/text to-integer anoNasc/text
-        ;anos/text: " anos"
         set-focus naturalidade
         ]
     on-unfocus [do etarizar]
@@ -206,7 +204,8 @@ formulario: layout [
     rich-text middle 320x20 "Desenvolvido por Alexandre Barbosa +55 31 9.8792-4184" with [
     data: [17x18 bold 255.0.0]
     ]
-	
+
+	do [navegar 4]
 	do [desabilitar]
 	
      button
@@ -264,7 +263,7 @@ formulario: layout [
 			
 		if	event/key = 'F1         [browse %ajuda.html]
         if	event/key = 'F2         [browse https://www.acbdev.dev.br]
-        if	event/key = 'insert     [novo]       
+        if	event/key = 'F3         [do novo]
 	]]	
 
 view/flags formulario [resize]
