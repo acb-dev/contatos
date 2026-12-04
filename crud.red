@@ -306,6 +306,15 @@ either exists? to-file nomeFoto
 foto/image: fotoCarregar
 ]
 
+carregarUltimo:
+[
+	aux1: load %cfg\ordem.cfg
+	aux2: to-integer aux1
+	ultimo: aux2 + 1
+	if ultimo > 1 [navegar 4]
+]
+
+
 navegar: func [x]
 [
 nRegistros: read/lines %./cfg/indice.cfg

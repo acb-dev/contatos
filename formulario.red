@@ -205,14 +205,14 @@ formulario: layout [
     data: [17x18 bold 255.0.0]
     ]
 
-	do [navegar 4]
-	do [desabilitar]
-	
      button
         underline
         font [color: blue]
         "www.acbdev.dev.br"
         [browse https://www.acbdev.dev.br]	
+
+    do carregarUltimo
+	do desabilitar
 ]        	
 			
 
