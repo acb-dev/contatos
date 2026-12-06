@@ -14,7 +14,6 @@ novo:
 consultar:
 [
 	eNovo: false
-
 	do limpar
 	do desabilitar
 	ficha: load request-file/title/file/filter "Escolha o contato" %"./reg/" [ "Contatos" "*.ficha"]
@@ -131,6 +130,7 @@ excluir:
 	
 editar:
 [
+	eNovo: false
 	do habilitar
 ]	
 
@@ -331,17 +331,31 @@ switch x
 	2
 		[
 			nCampos: split pick nRegistros (ponteiro - 1) "|"
-			ficha: load to-file rejoin["./reg/" nCampos/3 ".ficha"]
+			arquivoFicha: rejoin["./reg/" nCampos/3 ".ficha"]
+			either exists? to-file arquivoFicha
+			[ficha: load to-file arquivoFicha]
+			[
+				ponteiro: ponteiro -1
+				do limpar
+				alert ["Registro apagado, clique em anterior novamente!"]
+			]
 			ponteiro: to-integer nCampos/1
 			do carregarRegistro
 		]
 	3
-		[					
+		[
 			nCampos: split pick nRegistros (ponteiro + 1) "|"
-			ficha: load to-file rejoin["./reg/" nCampos/3 ".ficha"]
+			arquivoFicha: rejoin["./reg/" nCampos/3 ".ficha"]
+			either exists? to-file arquivoFicha
+			[ficha: load to-file arquivoFicha]
+			[
+				ponteiro: ponteiro + 1
+				do limpar
+				alert ["Registro apagado, clique em próximo novamente!"]
+			]
 			ponteiro: to-integer nCampos/1
 			do carregarRegistro
-		]	
+		]
 	4
 		[
 			nCampos: split last nRegistros "|"

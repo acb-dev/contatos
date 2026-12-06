@@ -228,10 +228,10 @@ formulario: layout [
 			"Excluir"    excluir
         ]
 		"Navegar" [
-			"Primeiro"   primeiro
-			"Anterior"   anterior
-			"Proximo"    proximo
-			"Último"     ultimo 
+			"<< Primeiro"   navegar1
+			"<  Anterior"   navegar2
+			"Proximo   >"   navegar3
+			"Último   >>"   navegar4
 			"Procurar"   procurar
 		]
 		"Relatórios" [
@@ -248,10 +248,10 @@ formulario: layout [
 			if event/picked = 'editar     [do editar]
 			if event/picked = 'gravar     [do gravar]
 			if event/picked = 'excluir    [do excluir]
-			if event/picked = 'primeiro   [quit]
-			if event/picked = 'anterior   [quit]
-			if event/picked = 'proximo    [quit]
-			if event/picked = 'ultimo     [quit]
+			if event/picked = 'navegar1   [navegar 1]
+			if event/picked = 'navegar2   [navegar 2]
+			if event/picked = 'navegar3   [navegar 3]
+			if event/picked = 'navegar4   [navegar 4]
 			if event/picked = 'procurar   [quit]
 			if event/picked = 'imprimir   [quit]
 			if event/picked = 'listar     [quit]]
