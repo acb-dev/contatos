@@ -211,13 +211,12 @@ formulario: layout [
         "www.acbdev.dev.br"
         [browse https://www.acbdev.dev.br]	
 
-    at 10x250
-    image 100x100 %./lixeira_cheia.png
-    ;lixeira: image 100x100
-    ;do [either empty? %./del [lixeira/image: %./lixeira_vazia.png] [lixeira/image: 100x100 %./lixeira_cheia.png]]
-
     do carregarUltimo
 	do desabilitar
+	at 10x250
+    lixeira: image 100x100 %./lixeira_transparente.png
+    at 10x300
+    do carregarFotoLixeira
 ]        	
 			
 

@@ -126,6 +126,7 @@ excluir:
 
 	do limpar
 	do desabilitar
+	do carregarFotoLixeira
 ]
 	
 editar:
@@ -236,23 +237,20 @@ fotografar:
 [
    fotoOriginal: load request-file/title/filter
     "Escolha a foto"
-    ["PNG" "*.PNG" "jpg" "*.jpg" "jpeg" "*.jpeg" "GIF" "*.GIF" "BMP" "*.BMP" "jfif" "*.jfif"
-     "SVG" "*.SVG" "WebP" "*.WebP" "TIFF" "*.TIFF" "AVIF" "*.AVIF" "HEIC" "*.HEIC" "ICO" "*.ICO"]
+    ["JPG JPEG PNG GIF BMP JFIF" "*.jpg; *.jpeg; *.png; *.gif; *.bmp; *.jfif"]
 
-    fotoGravar: make image! fotoOriginal
+	fotoGravar: make image! fotoOriginal
 
-   preExtensao: split to-string fotoOriginal "."
-   extensao: preExtensao/2
+    preExtensao: split to-string fotoOriginal "."
+    extensao: preExtensao/2
 
-   fotoDestino: rejoin ["./fotos/" nome/text ".png"]
+    fotoDestino: rejoin ["./fotos/" nome/text ".png"]
 
-   save/as to-file fotoDestino fotoGravar 'png
+    save/as to-file fotoDestino fotoGravar 'png
 
-   foto/image: fotoGravar   
+    foto/image: fotoGravar
    
-   show formulario
-   
-   temFoto: true   
+    show formulario
 ]
 
 
@@ -314,6 +312,18 @@ carregarUltimo:
 	if ultimo > 1 [navegar 4]
 ]
 
+carregarFotoLixeira:
+[
+	temRegistrosApagados: length? read %./del/
+    either temRegistrosApagados > 0
+    [
+		lixeira/image: make image! load %./lixeira_cheia.png
+    ]
+    [
+		lixeira/image: make image! load %./lixeira_vazia.png
+    ]
+
+]
 
 navegar: func [x]
 [
