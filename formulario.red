@@ -213,13 +213,10 @@ formulario: layout [
 
     do carregarUltimo
 	do desabilitar
-	at 10x250
-    lixeira: image 100x100 %./lixeira_transparente.png
-    at 10x300
+	at 10x400
+	lixeira: image 100x100
     do carregarFotoLixeira
-]        	
-			
-
+]
 	
     formulario/menu: [
         "Gerenciar" [
