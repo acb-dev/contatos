@@ -211,6 +211,11 @@ formulario: layout [
         "www.acbdev.dev.br"
         [browse https://www.acbdev.dev.br]	
 
+    at 10x250
+    image 100x100 %./lixeira_cheia.png
+    ;lixeira: image 100x100
+    ;do [either empty? %./del [lixeira/image: %./lixeira_vazia.png] [lixeira/image: 100x100 %./lixeira_cheia.png]]
+
     do carregarUltimo
 	do desabilitar
 ]        	
@@ -264,6 +269,7 @@ formulario: layout [
 		if	event/key = 'F1         [browse %ajuda.html]
         if	event/key = 'F2         [browse https://www.acbdev.dev.br]
         if	event/key = 'F3         [do novo]
+        if  event/key = 'F10        [do excluir]
 	]]	
 
 view/flags formulario [resize]
