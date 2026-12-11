@@ -220,24 +220,26 @@ formulario: layout [
 	
     formulario/menu: [
         "Gerenciar" [
-            "Novo"       novo
-			"Consultar"  consultar
-            "Editar"     editar
-			"Gravar"     gravar
-			---
-			---
-			"Excluir"    excluir
+            "Novo"             novo
+			"Consultar"        consultar
+            "Editar"           editar
+			"Gravar"           gravar
         ]
 		"Navegar" [
-			"<< Primeiro"   navegar1
-			"<  Anterior"   navegar2
-			"Proximo   >"   navegar3
-			"Último   >>"   navegar4
-			"Procurar"   procurar
+			"<< Primeiro"      navegar1
+			"<  Anterior"      navegar2
+			"Proximo   >"      navegar3
+			"Último   >>"      navegar4
+			"Procurar"         procurar
+		]
+		"Lixeira" [
+            "Excluir"          excluir
+            "Restaurar"        restaurar
+            "Esvaziar Lixeira" esvaziar
 		]
 		"Relatórios" [
-			"Imprimir"   imprimir
-			"Listar"     listar
+			"Imprimir"         imprimir
+			"Listar"           listar
 		]
 		"Sair" sair
     ]
@@ -248,12 +250,14 @@ formulario: layout [
 			if event/picked = 'consultar  [do consultar]
 			if event/picked = 'editar     [do editar]
 			if event/picked = 'gravar     [do gravar]
-			if event/picked = 'excluir    [do excluir]
 			if event/picked = 'navegar1   [navegar 1]
 			if event/picked = 'navegar2   [navegar 2]
 			if event/picked = 'navegar3   [navegar 3]
 			if event/picked = 'navegar4   [navegar 4]
 			if event/picked = 'procurar   [quit]
+			if event/picked = 'excluir    [do excluir]
+			if event/picked = 'restaurar  [do quit]
+			if event/picked = 'esvaziar   [do quit]
 			if event/picked = 'imprimir   [quit]
 			if event/picked = 'listar     [quit]]
 			
