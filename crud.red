@@ -128,6 +128,29 @@ excluir:
 	do desabilitar
 	do carregarFotoLixeira
 ]
+
+restaurar:
+[
+	
+	arqOrigem:
+		rejoin[
+		"./reg/" nome/text ".ficha"
+		] 
+	
+	arqDestino:
+		rejoin[
+		"./del/" nome/text ".ficha"
+		]
+		
+	save to-file arqDestino load to-file arqOrigem 
+	
+	
+	delete to-file arqOrigem
+
+	do limpar
+	do desabilitar
+	do carregarFotoLixeira
+]	
 	
 editar:
 [
