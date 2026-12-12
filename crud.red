@@ -165,6 +165,22 @@ restaurar:
 
   delete to-file arqOrigem
 
+  fotoOrigem:
+          rejoin[
+          "./del/" fichaRestaurar/4 ".png"
+          ]
+
+  	fotoGravar: make image! load to-file fotoOrigem
+
+  	fotoDestino:
+          rejoin[
+          "./fotos/" fichaRestaurar/4 ".png"
+          ]
+
+      save/as to-file fotoDestino fotoGravar 'png
+
+      delete to-file fotoOrigem
+
   do carregarFotoLixeira
 ]	
 	
