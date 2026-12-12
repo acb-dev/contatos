@@ -133,21 +133,34 @@ excluir:
 
 restaurar:
 [
-   arqOrigem: load request-file/title/file/filter "Escolha o contato" %"./del/" [ "Contatos" "*.ficha"]
+
+  fichaRestaurar: load request-file/title/file/filter "Escolha o contato" %"./del/" [ "Contatos" "*.ficha"]
+
+  arqOrigem:
+       		rejoin[
+       		"./del/" fichaRestaurar/4 ".ficha"
+       		]
 
   arqDestino:
-   		rejoin[
-   		"./reg/" nome/text ".ficha"
-   		]
+     		rejoin[
+     		"./reg/" fichaRestaurar/4 ".ficha"
+     		]
+
+    save to-file arqDestino fichaRestaurar
+
+    delete to-file arqOrigem
+
+
+Comment {
+
+
 
    	save to-file arqDestino arqOrigem
-
-
-   	delete to-file arqOrigem
-
    	do limpar
    	do desabilitar
    	do carregarFotoLixeira
+}
+
 ]	
 	
 editar:
