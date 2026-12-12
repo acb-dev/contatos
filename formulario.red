@@ -256,7 +256,7 @@ formulario: layout [
 			if event/picked = 'navegar4   [navegar 4]
 			if event/picked = 'procurar   [quit]
 			if event/picked = 'excluir    [do excluir]
-			if event/picked = 'restaurar  [do quit]
+			if event/picked = 'restaurar  [do restaurar]
 			if event/picked = 'esvaziar   [do quit]
 			if event/picked = 'imprimir   [quit]
 			if event/picked = 'listar     [quit]]

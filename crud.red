@@ -1,4 +1,6 @@
-Red [ ]
+Red [
+
+ ]
 
 novo:
 [
@@ -131,25 +133,21 @@ excluir:
 
 restaurar:
 [
-	
-	arqOrigem:
-		rejoin[
-		"./reg/" nome/text ".ficha"
-		] 
-	
-	arqDestino:
-		rejoin[
-		"./del/" nome/text ".ficha"
-		]
-		
-	save to-file arqDestino load to-file arqOrigem 
-	
-	
-	delete to-file arqOrigem
+   arqOrigem: load request-file/title/file/filter "Escolha o contato" %"./del/" [ "Contatos" "*.ficha"]
 
-	do limpar
-	do desabilitar
-	do carregarFotoLixeira
+  arqDestino:
+   		rejoin[
+   		"./reg/" nome/text ".ficha"
+   		]
+
+   	save to-file arqDestino arqOrigem
+
+
+   	delete to-file arqOrigem
+
+   	do limpar
+   	do desabilitar
+   	do carregarFotoLixeira
 ]	
 	
 editar:
@@ -318,13 +316,13 @@ carregarRegistro:
 
 carregarFoto:
 [
-nomeFoto: rejoin ["./fotos/" ficha/4 ".png"]
+    nomeFoto: rejoin ["./fotos/" ficha/4 ".png"]
 
-either exists? to-file nomeFoto
-[fotoCarregar: make image! load to-file nomeFoto]
-[fotoCarregar: make image! load %./fotos/semfoto.png]
+    either exists? to-file nomeFoto
+    [fotoCarregar: make image! load to-file nomeFoto]
+    [fotoCarregar: make image! load %./fotos/semfoto.png]
 
-foto/image: fotoCarregar
+    foto/image: fotoCarregar
 ]
 
 carregarUltimo:
