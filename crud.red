@@ -421,6 +421,7 @@ switch x
 			[
 				ponteiro: ponteiro + 1
 				do limpar
+				do navegar 3
 				alert ["Registro apagado, clique em próximo novamente!"]
 			]
 			ponteiro: to-integer nCampos/1
@@ -429,8 +430,16 @@ switch x
 	4
 		[
 			nCampos: split last nRegistros "|"
-			ficha: load to-file rejoin["./reg/" nCampos/3 ".ficha"]
 			ponteiro: to-integer nCampos/1
+			arquivoFicha: rejoin["./reg/" nCampos/3 ".ficha"]
+			either exists? to-file arquivoFicha
+			[ficha: load to-file arquivoFicha]
+			[
+				;ponteiro: ponteiro - 1
+				do limpar
+				do navegar 2
+				;alert ["Registro apagado, clique em ant"]
+			]		
 			do carregarRegistro
 		]
 ]

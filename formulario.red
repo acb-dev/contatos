@@ -269,7 +269,8 @@ formulario: layout [
 		if	event/key = 'F1         [browse %ajuda.html]
         if	event/key = 'F2         [browse https://www.acbdev.dev.br]
         if	event/key = 'F3         [do novo]
-        if  event/key = 'F10        [do excluir]
+        if  event/key = 'F11        [do restaurar]
+        if  event/key = 'F12        [do excluir]
 	]]	
 
 view/flags formulario [resize]
