@@ -130,16 +130,19 @@ excluir:
         "./fotos/" nome/text ".png"
         ]
 
-	fotoGravar: make image! load to-file fotoOrigem
+    if exists? to-file fotoOrigem
+    [
+        fotoGravar: make image! load to-file fotoOrigem
 
-	fotoDestino:
-        rejoin[
-        "./del/" nome/text ".png"
-        ]
+        fotoDestino:
+            rejoin[
+            "./del/" nome/text ".png"
+            ]
 
-    save/as to-file fotoDestino fotoGravar 'png
+        save/as to-file fotoDestino fotoGravar 'png
 
-    delete to-file fotoOrigem
+        delete to-file fotoOrigem
+    ]
 
 	do limpar
 	do desabilitar
@@ -166,21 +169,23 @@ restaurar:
   delete to-file arqOrigem
 
   fotoOrigem:
-          rejoin[
-          "./del/" fichaRestaurar/4 ".png"
-          ]
+    rejoin[
+    "./del/" fichaRestaurar/4 ".png"
+    ]
 
-  	fotoGravar: make image! load to-file fotoOrigem
+   if exists? to-file fotoOrigem
+   [
+   fotoGravar: make image! load to-file fotoOrigem
 
-  	fotoDestino:
-          rejoin[
-          "./fotos/" fichaRestaurar/4 ".png"
-          ]
+      	fotoDestino:
+              rejoin[
+              "./fotos/" fichaRestaurar/4 ".png"
+              ]
 
-      save/as to-file fotoDestino fotoGravar 'png
+          save/as to-file fotoDestino fotoGravar 'png
 
-      delete to-file fotoOrigem
-
+          delete to-file fotoOrigem
+   ]
   do carregarFotoLixeira
 ]	
 	
