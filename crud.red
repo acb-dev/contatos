@@ -121,10 +121,25 @@ excluir:
 		"./del/" nome/text ".ficha"
 		]
 		
-	save to-file arqDestino load to-file arqOrigem 
-	
+	save to-file arqDestino load to-file arqOrigem
 	
 	delete to-file arqOrigem
+
+	fotoOrigem:
+        rejoin[
+        "./fotos/" nome/text ".png"
+        ]
+
+	fotoGravar: make image! load to-file fotoOrigem
+
+	fotoDestino:
+        rejoin[
+        "./del/" nome/text ".png"
+        ]
+
+    save/as to-file fotoDestino fotoGravar 'png
+
+    delete to-file fotoOrigem
 
 	do limpar
 	do desabilitar
@@ -137,30 +152,20 @@ restaurar:
   fichaRestaurar: load request-file/title/file/filter "Escolha o contato" %"./del/" [ "Contatos" "*.ficha"]
 
   arqOrigem:
-       		rejoin[
-       		"./del/" fichaRestaurar/4 ".ficha"
-       		]
+    rejoin[
+    "./del/" fichaRestaurar/4 ".ficha"
+    ]
 
   arqDestino:
-     		rejoin[
-     		"./reg/" fichaRestaurar/4 ".ficha"
-     		]
+    rejoin[
+    "./reg/" fichaRestaurar/4 ".ficha"
+    ]
 
-    save to-file arqDestino fichaRestaurar
+  save to-file arqDestino fichaRestaurar
 
-    delete to-file arqOrigem
+  delete to-file arqOrigem
 
-
-Comment {
-
-
-
-   	save to-file arqDestino arqOrigem
-   	do limpar
-   	do desabilitar
-   	do carregarFotoLixeira
-}
-
+  do carregarFotoLixeira
 ]	
 	
 editar:
