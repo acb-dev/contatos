@@ -56,7 +56,7 @@ formulario: layout [
 	text middle "Naturalidade"
 	naturalidade: field 200 on-enter [set-focus ufn]
     text middle 20 "UF"
-    ufn: drop-down data[
+    ufn: drop-list data[
         "Acre (AC)"
         "Alagoas (AL)"
         "Amapá (AP)"
@@ -127,7 +127,7 @@ formulario: layout [
     text middle "Cidade"
     cidade: field 200 on-enter [set-focus uf]
     text middle 20 "UF"
-    uf: drop-down data[
+    uf: drop-list data[
         "Acre (AC)"
         "Alagoas (AL)"
         "Amapá (AP)"
@@ -257,7 +257,7 @@ formulario: layout [
 			if event/picked = 'procurar   [quit]
 			if event/picked = 'excluir    [do excluir]
 			if event/picked = 'restaurar  [do restaurar]
-			if event/picked = 'esvaziar   [do quit]
+			if event/picked = 'esvaziar   [do esvaziar]
 			if event/picked = 'imprimir   [quit]
 			if event/picked = 'listar     [quit]]
 			
@@ -269,6 +269,7 @@ formulario: layout [
 		if	event/key = 'F1         [browse %ajuda.html]
         if	event/key = 'F2         [browse https://www.acbdev.dev.br]
         if	event/key = 'F3         [do novo]
+		if  event/key = 'F10		[do esvaziar]
         if  event/key = 'F11        [do restaurar]
         if  event/key = 'F12        [do excluir]
 	]]	

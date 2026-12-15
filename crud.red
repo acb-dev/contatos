@@ -189,6 +189,14 @@ restaurar:
   do carregarFotoLixeira
 ]	
 	
+esvaziar:
+[
+	call %esvaziar.bat
+	do carregarFotoLixeira
+	show formulario
+]	
+	
+	
 editar:
 [
 	eNovo: false
@@ -407,6 +415,7 @@ switch x
 			[
 				ponteiro: ponteiro -1
 				do limpar
+				;do navegar 2
 				alert ["Registro apagado, clique em anterior novamente!"]
 			]
 			ponteiro: to-integer nCampos/1
@@ -421,7 +430,7 @@ switch x
 			[
 				ponteiro: ponteiro + 1
 				do limpar
-				do navegar 3
+				;do navegar 3
 				alert ["Registro apagado, clique em próximo novamente!"]
 			]
 			ponteiro: to-integer nCampos/1
