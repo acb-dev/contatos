@@ -190,12 +190,26 @@ restaurar:
 ]	
 	
 esvaziar:
-[
-	call %esvaziar.bat
-	do carregarFotoLixeira
-	show formulario
-]	
-	
+[ 
+	view
+	[
+		title "Esvaziamento da Lixeira" 
+		size 520x100
+		space 3x3
+		text "Confirma o esvaziamento da Lixeira? Esta ação é absolutamente irreversível!"
+		return
+		below
+	 
+	  button "SIM"   green 
+		[
+			call %esvaziar.bat
+			do carregarFotoLixeira  
+		]
+		
+	 
+	 
+	] [modal]	
+]
 	
 editar:
 [
