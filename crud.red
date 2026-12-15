@@ -198,15 +198,17 @@ esvaziar:
 		space 3x3
 		text "Confirma o esvaziamento da Lixeira? Esta ação é absolutamente irreversível!"
 		return
-		below
-	 
-	  button "SIM"   green 
-		[
-			call %esvaziar.bat
-			do carregarFotoLixeira  
-		]
-		
-	 
+		below	 
+		button "SIM" bold font-color 255.0.0
+			[
+				call %esvaziar.bat
+				do carregarFotoLixeira  
+			]
+		return
+		button "NÃO" 
+			[
+				exit
+			]
 	 
 	] [modal]	
 ]
