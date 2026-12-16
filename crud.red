@@ -24,6 +24,24 @@ consultar:
 
 gravar:
 [
+	if nome/text = "" 
+	[
+		view/flags 
+		[
+			size 500x75
+			title "Contato sem nome!"
+			text "Informe o nome do contato para poder gravar."
+			return			
+			button "Entendido" 60x25  bold  font-color 0.128.0
+			[				
+				unview
+				exit
+			] 		
+		] [modal no-buttons]
+	]
+
+	if nome/text = "" [exit]
+
 	nomeArquivo: rejoin ["./reg/"nome/text".ficha"]
 
 	xsexo:   case
@@ -105,7 +123,8 @@ gravar:
 	if	eNovo = true [write/append/lines %./cfg/indice.cfg indice]
 
 	eNovo = false
-
+	navegar 4
+	show formulario
 	do desabilitar
 ]
 
@@ -202,8 +221,8 @@ esvaziar:
 		at 10x35
 		button "SIM" 50x25  bold  font-color 255.0.0
 			[
-				call %esvaziar.bat
-				do carregarFotoLixeira
+				call %esvaziar.bat				
+				lixeira/image: make image! load %./lixeira_vazia.png
 				unview
 			]
 		at 390x35
