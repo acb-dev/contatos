@@ -191,28 +191,31 @@ restaurar:
 	
 esvaziar:
 [ 
-	view
+	view/flags
 	[
-		title "Esvaziamento da Lixeira" 
-		size 520x100
+		title "Esvaziamento da Lixeira"
+		size 450x75
 		space 3x3
+		across
 		text "Confirma o esvaziamento da Lixeira? Esta ação é absolutamente irreversível!"
 		return
-		below	 
-		button "SIM" bold font-color 255.0.0
+		at 10x35
+		button "SIM" 50x25  bold  font-color 255.0.0
 			[
 				call %esvaziar.bat
-				do carregarFotoLixeira  
+				do carregarFotoLixeira
+				unview
 			]
-		return
-		button "NÃO" 
+		at 390x35
+		button "NÃO" 50x25 bold font-color 0.128.0
 			[
-				exit
+				unview
 			]
 	 
-	] [modal]	
+	] [modal no-min]
+
 ]
-	
+
 editar:
 [
 	eNovo: false
