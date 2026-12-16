@@ -1,6 +1,8 @@
 Red [
 
  ]
+ 
+ gravadoFoto: false
 
 novo:
 [
@@ -126,6 +128,7 @@ gravar:
 	navegar 4
 	show formulario
 	do desabilitar
+	do gravadoFoto: True
 ]
 
 excluir:
@@ -339,8 +342,26 @@ desabilitar:
 	obs5/enabled?: false
 ]
 
-fotografar:
+fotografar:	
 [
+	if gravadoFoto = false 
+	[
+		view/flags 	
+		[
+			size 500x75
+			title "Contato não gravado!"
+			text "Grave o contato para inserir a foto."
+			return			
+			button "Entendido" 60x25  bold  font-color 0.128.0
+			[				
+				unview
+				exit
+			] 		
+		] [modal no-buttons]
+	]	
+	
+	if gravadoFoto = false [exit]
+
    fotoOriginal: load request-file/title/filter
     "Escolha a foto"
     ["JPG JPEG PNG GIF BMP JFIF" "*.jpg; *.jpeg; *.png; *.gif; *.bmp; *.jfif"]
