@@ -1,12 +1,11 @@
 Red [
 
- ]
- 
- gravadoFoto: false
+ ] 
 
 novo:
 [
 	eNovo: true
+	podeFoto: false
 	titulo/text: "Cadastre o novo contato"
 	do limpar
 	numRegistro/text: to-string do numerar
@@ -124,11 +123,11 @@ gravar:
 	if	eNovo = true [save %./cfg/ordem.cfg reduce[numRegistro/text]]
 	if	eNovo = true [write/append/lines %./cfg/indice.cfg indice]
 
-	eNovo = false
+	eNovo: false
+	podeFoto: true
 	navegar 4
 	show formulario
 	do desabilitar
-	do gravadoFoto: True
 ]
 
 excluir:
@@ -344,7 +343,7 @@ desabilitar:
 
 fotografar:	
 [
-	if gravadoFoto = false 
+	if podeFoto = false 
 	[
 		view/flags 	
 		[
@@ -360,7 +359,7 @@ fotografar:
 		] [modal no-buttons]
 	]	
 	
-	if gravadoFoto = false [exit]
+	if podeFoto = false [exit]
 
    fotoOriginal: load request-file/title/filter
     "Escolha a foto"
