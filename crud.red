@@ -42,8 +42,8 @@ gravar:
 		] [modal no-buttons]
 	]
 
-	if nome/text = "" [exit]
-
+	if nome/text = "" [exit]	
+	
 	nomeArquivo: rejoin ["./reg/"nome/text".ficha"]
 
 	xsexo:   case

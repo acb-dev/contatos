@@ -213,9 +213,15 @@ formulario: layout [
 
     do carregarUltimo
 	do desabilitar
-	at 10x400
+	at 10x350
 	lixeira: image 100x100
     do carregarFotoLixeira
+	at 41x455
+	button "Excluir"   40x14 font-color 255.0.0 [do excluir]
+	at 34x473
+	button "Restaurar" 53x14 font-color 0.128.0 [do restaurar]
+	at 35x490
+	button "Esvaziar" 53x14 bold font-color 255.0.0 [do esvaziar]
 ]
 	
     formulario/menu: [
