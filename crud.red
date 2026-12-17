@@ -14,6 +14,15 @@ novo:
 	do habilitar
 ]
 
+consultar_bak:
+[
+	eNovo: false
+	do limpar
+	do desabilitar
+	ficha: load request-file/title/file/filter "Escolha o contato" %"./reg/" [ "Contatos" "*.ficha"]
+	do carregarRegistro	
+]
+
 consultar:
 [
 	eNovo: false
@@ -22,6 +31,7 @@ consultar:
 	ficha: load request-file/title/file/filter "Escolha o contato" %"./reg/" [ "Contatos" "*.ficha"]
 	do carregarRegistro
 ]
+
 
 gravar:
 [
@@ -32,8 +42,9 @@ gravar:
 			size 500x75
 			title "Contato sem nome!"
 			text "Informe o nome do contato para poder gravar."
-			return			
-			button "Entendido" 60x25  bold  font-color 0.128.0
+			return
+			at 200x45				
+			button "Entendido" 100x25  bold  font-color 0.128.0
 			[				
 				unview
 				exit
@@ -128,46 +139,6 @@ gravar:
 	navegar 4
 	show formulario
 	do desabilitar
-]
-
-excluir_bak:
-[
-	arqOrigem:
-		rejoin[
-		"./reg/" nome/text ".ficha"
-		] 
-	
-	arqDestino:
-		rejoin[
-		"./del/" nome/text ".ficha"
-		]
-		
-	save to-file arqDestino load to-file arqOrigem
-	
-	delete to-file arqOrigem
-
-	fotoOrigem:
-        rejoin[
-        "./fotos/" nome/text ".png"
-        ]
-
-    if exists? to-file fotoOrigem
-    [
-        fotoGravar: make image! load to-file fotoOrigem
-
-        fotoDestino:
-            rejoin[
-            "./del/" nome/text ".png"
-            ]
-
-        save/as to-file fotoDestino fotoGravar 'png
-
-        delete to-file fotoOrigem
-    ]
-
-	do limpar
-	do desabilitar
-	do carregarFotoLixeira
 ]
 
 excluir:
@@ -412,8 +383,9 @@ fotografar:
 			size 500x75
 			title "Contato não gravado!"
 			text "Grave o contato para inserir a foto."
-			return			
-			button "Entendido" 60x25  bold  font-color 0.128.0
+			return
+			at 200x45	
+			button "Entendido" 100x25  bold  font-color 0.128.0
 			[				
 				unview
 				exit
