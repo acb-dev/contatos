@@ -130,7 +130,7 @@ gravar:
 	do desabilitar
 ]
 
-excluir:
+excluir_bak:
 [
 	arqOrigem:
 		rejoin[
@@ -169,6 +169,68 @@ excluir:
 	do desabilitar
 	do carregarFotoLixeira
 ]
+
+excluir:
+[
+	view/flags
+	[
+		title "Exclusão de Contato"
+		size 450x75
+		space 3x3
+		across
+		text "Confirma a exclusão do Contato?"
+		return
+		at 10x35
+		button "SIM" 50x25  bold  font-color 255.0.0
+			[
+				arqOrigem:
+				rejoin[
+				"./reg/" nome/text ".ficha"
+				] 
+	
+				arqDestino:
+					rejoin[
+					"./del/" nome/text ".ficha"
+					]
+					
+				save to-file arqDestino load to-file arqOrigem
+				
+				delete to-file arqOrigem
+
+				fotoOrigem:
+					rejoin[
+					"./fotos/" nome/text ".png"
+					]
+
+				if exists? to-file fotoOrigem
+				[
+					fotoGravar: make image! load to-file fotoOrigem
+
+					fotoDestino:
+						rejoin[
+						"./del/" nome/text ".png"
+						]
+
+					save/as to-file fotoDestino fotoGravar 'png
+
+					delete to-file fotoOrigem
+				]
+
+				do limpar
+				do desabilitar
+				do carregarFotoLixeira
+				unview
+			]
+		at 390x35
+		button "NÃO" 50x25 bold font-color 0.128.0
+			[
+				unview
+			]
+	 
+	] [modal no-min]	
+]
+
+
 
 restaurar:
 [
