@@ -14,22 +14,20 @@ novo:
 	do habilitar
 ]
 
-consultar_bak:
-[
-	eNovo: false
-	do limpar
-	do desabilitar
-	ficha: load request-file/title/file/filter "Escolha o contato" %"./reg/" [ "Contatos" "*.ficha"]
-	do carregarRegistro	
-]
-
 consultar:
 [
 	eNovo: false
 	do limpar
-	do desabilitar
-	ficha: load request-file/title/file/filter "Escolha o contato" %"./reg/" [ "Contatos" "*.ficha"]
-	do carregarRegistro
+	preFicha: request-file/title/file/filter "Escolha o contato" %"./reg/" [ "Contatos" "*.ficha"]
+	either not none? preFicha
+	[
+		ficha: load preFicha
+		do carregarRegistro
+	]
+	[
+		navegar 4
+		exit
+	]	
 ]
 
 
@@ -206,42 +204,51 @@ excluir:
 restaurar:
 [
 
-  fichaRestaurar: load request-file/title/file/filter "Escolha o contato" %"./del/" [ "Contatos" "*.ficha"]
+	preFichaRestaurar: request-file/title/file/filter "Escolha o contato" %"./del/" [ "Contatos" "*.ficha"]
 
-  arqOrigem:
-    rejoin[
-    "./del/" fichaRestaurar/4 ".ficha"
-    ]
+	either not none? preFichaRestaurar
+	[
+		fichaRestaurar: load preFichaRestaurar
 
-  arqDestino:
-    rejoin[
-    "./reg/" fichaRestaurar/4 ".ficha"
-    ]
+		arqOrigem:
+		rejoin[
+		"./del/" fichaRestaurar/4 ".ficha"
+		]
 
-  save to-file arqDestino fichaRestaurar
+		arqDestino:
+			rejoin[
+			"./reg/" fichaRestaurar/4 ".ficha"
+			]
 
-  delete to-file arqOrigem
+		save to-file arqDestino fichaRestaurar
 
-  fotoOrigem:
-    rejoin[
-    "./del/" fichaRestaurar/4 ".png"
-    ]
+		delete to-file arqOrigem
 
-   if exists? to-file fotoOrigem
-   [
-   fotoGravar: make image! load to-file fotoOrigem
+		fotoOrigem:
+			rejoin[
+			"./del/" fichaRestaurar/4 ".png"
+			]
 
-      	fotoDestino:
-              rejoin[
-              "./fotos/" fichaRestaurar/4 ".png"
-              ]
+		if exists? to-file fotoOrigem
+		[
+		fotoGravar: make image! load to-file fotoOrigem
 
-          save/as to-file fotoDestino fotoGravar 'png
+		fotoDestino:
+			rejoin[
+			"./fotos/" fichaRestaurar/4 ".png"
+			]
 
-          delete to-file fotoOrigem
-   ]
-  do carregarFotoLixeira
-]	
+		save/as to-file fotoDestino fotoGravar 'png
+
+		delete to-file fotoOrigem
+		]
+		
+		do carregarFotoLixeira
+	]
+	
+	[exit]
+]
+
 	
 esvaziar:
 [ 
