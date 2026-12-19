@@ -134,7 +134,6 @@ gravar:
 
 	eNovo: false
 	podeFoto: true
-	navegar 4
 	show formulario
 	do desabilitar
 ]
@@ -199,8 +198,6 @@ excluir:
 	] [modal no-min]	
 ]
 
-
-
 restaurar:
 [
 
@@ -248,7 +245,6 @@ restaurar:
 	
 	[exit]
 ]
-
 	
 esvaziar:
 [ 
@@ -513,9 +509,8 @@ switch x
 			[ficha: load to-file arquivoFicha]
 			[
 				ponteiro: ponteiro -1
-				do limpar
-				;do navegar 2
-				alert ["Registro apagado, clique em anterior novamente!"]
+				do limpar				
+				alert ["Excluido, clique novamente!"]
 			]
 			ponteiro: to-integer nCampos/1
 			do carregarRegistro
@@ -528,9 +523,8 @@ switch x
 			[ficha: load to-file arquivoFicha]
 			[
 				ponteiro: ponteiro + 1
-				do limpar
-				;do navegar 3
-				alert ["Registro apagado, clique em próximo novamente!"]
+				do limpar				
+				alert ["Excluido, clique novamente!"]
 			]
 			ponteiro: to-integer nCampos/1
 			do carregarRegistro
@@ -543,13 +537,46 @@ switch x
 			either exists? to-file arquivoFicha
 			[ficha: load to-file arquivoFicha]
 			[
-				;ponteiro: ponteiro - 1
-				do limpar
-				do navegar 2
-				;alert ["Registro apagado, clique em ant"]
+				ponteiro: ponteiro - 1
+				do limpar				
+				alert ["Registro apagado, clique em ant"]
 			]		
 			do carregarRegistro
 		]
 ]
 do desabilitar
+]
+
+imprimir:
+[
+	relatorio: reduce
+			   [
+					diaNasc/text
+					mesNasc/text         
+					anoNasc/text         
+					apelido/text         
+					naturalidade/text    
+					ufn/text          
+					ddd/text          
+					telefone2/text    
+					telefone1/text
+					email/text        
+					tipo/text         
+					rua/text          
+					numero/text       
+					complemento/text  
+					bairro/text          
+					cidade/text
+					uf/text  
+					cep1/text
+					cep2/text
+					obs1/text
+					obs2/text
+					obs3/text
+					obs4/text	
+					obs5/text	
+				]	
+
+	save %./temp/relatorio.txt relatorio
+	call/shell "notepad.exe /p .\temp\relatorio.txt"
 ]

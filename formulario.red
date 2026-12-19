@@ -9,7 +9,6 @@ formulario: layout [
     across
     button "Novo"        [do novo]
 	button "Consultar"   [do consultar]
-    button "Procurar"    [quit]
     button "Editar"      [do editar]
     button "Gravar"      [do gravar]
     button "<< Primeiro" [navegar 1]
@@ -17,8 +16,8 @@ formulario: layout [
     button "Próximo >"   [navegar 3]
     button "Último >>"   [navegar 4]
     button "Excluir"     [do excluir]
-    button "Imprimir"    [quit]
-    button "Listar"      [quit]
+    button "Imprimir"    [do imprimir]
+    
     button "Sair"        [quit]    
     return
     foto: image 100x100 %./fotos/semfoto.png
@@ -220,7 +219,7 @@ formulario: layout [
 	button "Excluir"   40x14 font-color 255.0.0 [do excluir]
 	at 34x473
 	button "Restaurar" 53x14 font-color 0.128.0 [do restaurar]
-	at 35x490
+	at 35x491
 	button "Esvaziar" 53x14 bold font-color 255.0.0 [do esvaziar]
 ]
 	
@@ -250,8 +249,10 @@ formulario: layout [
 		"Sair" sair
     ]
 	
-    formulario/actors: make object! [
-		on-menu: func [face [object!] event [event!]][
+    formulario/actors: make object! 
+    [
+		on-menu: func [face [object!] event [event!]]
+        [
 			if event/picked = 'novo       [do novo]
 			if event/picked = 'consultar  [do consultar]
 			if event/picked = 'editar     [do editar]
@@ -264,20 +265,21 @@ formulario: layout [
 			if event/picked = 'excluir    [do excluir]
 			if event/picked = 'restaurar  [do restaurar]
 			if event/picked = 'esvaziar   [do esvaziar]
-			if event/picked = 'imprimir   [quit]
-			if event/picked = 'listar     [quit]]
+			if event/picked = 'imprimir   [do imprimir]			
+        ]
 			
 		on-down: func [face [object!] event [event!]] [
 			editar]
 		
-		on-key-down: func [face [object!] event [event!]] [
-			
+		on-key-down: func [face [object!] event [event!]]
+        [			
 		if	event/key = 'F1         [browse %ajuda.html]
         if	event/key = 'F2         [browse https://www.acbdev.dev.br]
         if	event/key = 'F3         [do novo]
 		if  event/key = 'F10		[do esvaziar]
         if  event/key = 'F11        [do restaurar]
         if  event/key = 'F12        [do excluir]
-	]]	
+	    ]
+    ]	
 
 view/flags formulario [resize]
