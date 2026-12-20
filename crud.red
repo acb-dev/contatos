@@ -549,34 +549,35 @@ do desabilitar
 
 imprimir:
 [
-	relatorio: reduce
-			   [
-					diaNasc/text
-					mesNasc/text         
-					anoNasc/text         
-					apelido/text         
-					naturalidade/text    
-					ufn/text          
-					ddd/text          
-					telefone2/text    
-					telefone1/text
-					email/text        
-					tipo/text         
-					rua/text          
-					numero/text       
-					complemento/text  
-					bairro/text          
-					cidade/text
-					uf/text  
-					cep1/text
-					cep2/text
-					obs1/text
-					obs2/text
-					obs3/text
-					obs4/text	
-					obs5/text	
-				]	
 
-	save %./temp/relatorio.txt relatorio
-	call/shell "notepad.exe /p .\temp\relatorio.txt"
+	xsexo:   case
+			[
+				masculino/data = true "M"
+				feminino/data  = true "F"
+			]
+
+	write %./temp/relatorio.txt ""
+	write/append/lines  %./temp/relatorio.txt "Dados do Contato"
+	write/append/lines  %./temp/relatorio.txt "^/"
+	write/append/lines  %./temp/relatorio.txt rejoin ["Apelido: "  apelido/text]
+	write/append/lines  %./temp/relatorio.txt rejoin ["Nome: "  nome/text " Sexo: " xsexo]
+	write/append/lines 	%./temp/relatorio.txt rejoin ["Data Nascimento: " diaNasc/text "/" mesNasc/text "/" anoNasc/text]
+	write/append/lines 	%./temp/relatorio.txt rejoin ["Naturalidade: " naturalidade/text "/" ufn/text]
+	write/append/lines 	%./temp/relatorio.txt rejoin ["Telefone: " "(" ddd/text ")" " " telefone1/text "-" telefone2/text]
+	write/append/lines  %./temp/relatorio.txt rejoin ["Email: "  email/text]
+	write/append/lines  %./temp/relatorio.txt rejoin ["Endereço: "  tipo/text " " rua/text " " numero/text]
+	write/append/lines  %./temp/relatorio.txt rejoin ["Complemento: "  complemento/text " " "Bairro: " bairro/text]
+	write/append/lines  %./temp/relatorio.txt rejoin ["Cidade: " cidade/text "/" uf/text " " "CEP: " cep1/text "-" cep2/text]
+	write/append/lines  %./temp/relatorio.txt rejoin ["Obsevações:"]
+	write/append/lines  %./temp/relatorio.txt rejoin [obs1/text]
+	write/append/lines  %./temp/relatorio.txt rejoin [obs2/text]
+	write/append/lines  %./temp/relatorio.txt rejoin [obs3/text]
+	write/append/lines  %./temp/relatorio.txt rejoin [obs4/text]
+	write/append/lines  %./temp/relatorio.txt rejoin [obs5/text]
+	write/append/lines  %./temp/relatorio.txt "^/"
+	write/append/lines  %./temp/relatorio.txt "^/"
+	write/append/lines  %./temp/relatorio.txt "Desenvolvido por ALEXANDRE BARBOSA +55 31 9.8792-4184 alexandre.barbosa@acbdev.dev.br www.acbde.dev.br"
+
+
+	call "notepad.exe /p .\temp\relatorio.txt"
 ]

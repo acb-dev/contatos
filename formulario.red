@@ -17,7 +17,6 @@ formulario: layout [
     button "Último >>"   [navegar 4]
     button "Excluir"     [do excluir]
     button "Imprimir"    [do imprimir]
-    
     button "Sair"        [quit]    
     return
     foto: image 100x100 %./fotos/semfoto.png
@@ -55,7 +54,7 @@ formulario: layout [
 	text middle "Naturalidade"
 	naturalidade: field 200 on-enter [set-focus ufn]
     text middle 20 "UF"
-    ufn: drop-list data[
+    ufn: drop-down data[
         "Acre (AC)"
         "Alagoas (AL)"
         "Amapá (AP)"
@@ -126,7 +125,7 @@ formulario: layout [
     text middle "Cidade"
     cidade: field 200 on-enter [set-focus uf]
     text middle 20 "UF"
-    uf: drop-list data[
+    uf: drop-down data[
         "Acre (AC)"
         "Alagoas (AL)"
         "Amapá (AP)"
@@ -200,10 +199,11 @@ formulario: layout [
     space 5x5
     text ""
     return
-    rich-text middle 320x20 "Desenvolvido por Alexandre Barbosa +55 31 9.8792-4184" with [
+    rich-text middle 500x20 "Desenvolvido por Alexandre Barbosa +55 31 9.8792-4184" with [
     data: [17x18 bold 255.0.0]
     ]
-
+    return
+    text "alexandre.barbosa@acbdev.dev.br"
      button
         underline
         font [color: blue]
