@@ -2,7 +2,7 @@ Red [ ]
 
 formulario: layout [
     title "Contatos"
-    size 980x520
+    size 1000x510
     space 3x3
     below
     titulo: h5 middle 900 "Cadastro de Contatos"
@@ -38,11 +38,14 @@ formulario: layout [
     feminino:  radio "Feminino"
     return
     text middle "Nascimento(dd/mm/aaaa)"
-    diaNasc: field 20 on-enter [set-focus mesNasc]
+    diaNasc: field 20
+        on-enter   [set-focus mesNasc]
+        ;on-unfocus [do validarDia]
     text middle 10 "/"
     mesNasc: drop-down 40
-        data ["01" "02" "03" "04" "05" "06" "07" "08" "09" "10" "11" "12"]
-        on-enter [set-focus anoNasc]
+        data ["00" "01" "02" "03" "04" "05" "06" "07" "08" "09" "10" "11" "12"]
+        on-enter   [set-focus anoNasc]
+        ;on-unfocus [do validarMes]
     text middle 10 "/"
     anoNasc: field 40
         on-enter [

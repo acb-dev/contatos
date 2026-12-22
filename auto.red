@@ -64,3 +64,57 @@ idade/text: to-string anosDeVida
 anos/text: "anos"
 ]
 ]
+
+validarMes:
+[
+    xMesNasc: to-integer mesNasc/text
+
+    if any
+       [
+            xMesNasc < 0
+            xMesNasc > 12
+       ]
+    [
+        view/flags
+        [
+            title "Mês Inválido"
+            size 300x60
+            text "O mês deve ser um número entre 0 e 12"
+            return
+            at 100x30
+            button "Entendido" 100x25  bold  font-color 0.128.0
+			[
+				unview
+			]
+        ] [no-buttons]
+    ]
+]
+
+
+validarDia:
+[
+    xDiaNasc: to-integer diaNasc/text
+
+    if any
+       [
+            xDiaNasc < 0
+            xDiaNasc > 31
+       ]
+    [
+        view/flags
+        [
+            title "Dia Inválido"
+            size 300x60
+            text "O dia deve ser um número entre 0 e 31"
+            return
+            at 100x30
+            button "Entendido" 100x25  bold  font-color 0.128.0
+			[
+				unview
+			]
+        ] [no-buttons]
+    ]
+]
+
+
+
