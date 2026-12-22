@@ -40,7 +40,9 @@ formulario: layout [
     text middle "Nascimento(dd/mm/aaaa)"
     diaNasc: field 20 on-enter [set-focus mesNasc]
     text middle 10 "/"
-    mesNasc: field 20 on-enter [set-focus anoNasc]
+    mesNasc: drop-down 40
+        data ["01" "02" "03" "04" "05" "06" "07" "08" "09" "10" "11" "12"]
+        on-enter [set-focus anoNasc]
     text middle 10 "/"
     anoNasc: field 40
         on-enter [

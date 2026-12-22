@@ -555,13 +555,14 @@ imprimir:
 				masculino/data = true "M"
 				feminino/data  = true "F"
 			]
+	xidade: do etarizar
 
 	write %./temp/relatorio.txt ""
 	write/append/lines  %./temp/relatorio.txt "Dados do Contato"
 	write/append/lines  %./temp/relatorio.txt "^/"
 	write/append/lines  %./temp/relatorio.txt rejoin ["Apelido: "  apelido/text]
 	write/append/lines  %./temp/relatorio.txt rejoin ["Nome: "  nome/text " Sexo: " xsexo]
-	write/append/lines 	%./temp/relatorio.txt rejoin ["Data Nascimento: " diaNasc/text "/" mesNasc/text "/" anoNasc/text]
+	write/append/lines 	%./temp/relatorio.txt rejoin ["Data Nascimento: " diaNasc/text "/" mesNasc/text "/" anoNasc/text " " idade/text " " anos/text ]
 	write/append/lines 	%./temp/relatorio.txt rejoin ["Naturalidade: " naturalidade/text "/" ufn/text]
 	write/append/lines 	%./temp/relatorio.txt rejoin ["Telefone: " "(" ddd/text ")" " " telefone1/text "-" telefone2/text]
 	write/append/lines  %./temp/relatorio.txt rejoin ["Email: "  email/text]
