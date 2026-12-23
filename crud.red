@@ -583,6 +583,49 @@ imprimir:
 	call "notepad.exe /p .\temp\relatorio.txt"
 ]
 
+does validarData:
+[
+	case/all
+	[
+		any [diaNasc/data mesNasc/text anoNasc/data] not integer?
+			[
+				dataInvalida: true
+			]
+
+		anoNasc/data > now/year
+			[
+				dataInvalida: true
+			]
+
+		anoNasc/data < 0
+			[
+				dataInvalida: true
+			]
+
+		mesNasc/selected = none
+			[
+				dataInvalida: true
+			]
+	]
+
+	if  dataInvalida = true
+	[
+		view/flags
+			[
+				title "Campo de data errado"
+				size 500x60
+				text "Há algum dado errado em um campo de data. Gentileza verificar."
+				return
+				at 200x30
+				button "Entendido" 100x25  bold  font-color 0.128.0
+				[
+					unview
+					exit
+				]
+			] [no-buttons]
+		]
+]
+
 validarMes:
 [
     xMesNasc: to-integer mesNasc/text
