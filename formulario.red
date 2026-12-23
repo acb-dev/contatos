@@ -47,10 +47,11 @@ formulario: layout [
     text middle 10 "/"
     anoNasc: field 40
         on-enter [
+        do validarData
         do etarizar
         set-focus naturalidade
         ]
-    on-unfocus [do etarizar]
+    on-unfocus [do validarData do etarizar]
     text middle 30 "Idade"
     idade: text middle 18 ""
 	anos: text middle 30 ""

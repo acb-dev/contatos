@@ -585,27 +585,38 @@ imprimir:
 
 does validarData:
 [
+	dataInvalida: false
+
+	either diaNasc/data = none [diaValidar: 0] [diaValidar: to-integer diaNasc/data]
+	either mesNasc/text = ""   [mesValidar: 0] [mesValidar: to-integer mesNasc/text]
+	either anoNasc/data = none [anoValidar: 0] [anoValidar: to-integer anoNasc/text]
+
 	case/all
 	[
-		any [diaNasc/data mesNasc/text anoNasc/data] not integer?
+
+
+
+		anoValidar > now/year
 			[
 				dataInvalida: true
 			]
 
-		anoNasc/data > now/year
+		anoValidar < 0
 			[
 				dataInvalida: true
 			]
 
-		anoNasc/data < 0
+		any[ mesValidar < 0 mesValidar > 12]
 			[
 				dataInvalida: true
 			]
 
-		mesNasc/selected = none
+		any[ diaValidar < 0 diaValidar > 31]
 			[
 				dataInvalida: true
 			]
+
+
 	]
 
 	if  dataInvalida = true
