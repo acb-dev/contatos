@@ -587,37 +587,23 @@ does validarData:
 [
 	dataInvalida: false
 
-	either diaNasc/data = none [diaValidar: 0] [diaValidar: to-integer diaNasc/data]
-	either mesNasc/text = ""   [mesValidar: 0] [mesValidar: to-integer mesNasc/text]
-	either anoNasc/data = none [anoValidar: 0] [anoValidar: to-integer anoNasc/text]
-
-	case/all
+	case
 	[
-
-
-
-		anoValidar > now/year
+		anoNasc/data = none
 			[
-				dataInvalida: true
+				anoValidar: 0
 			]
-
-		anoValidar < 0
+		not integer? anoNasc/data
 			[
-				dataInvalida: true
+				anoValidar: now/year + 1
 			]
-
-		any[ mesValidar < 0 mesValidar > 12]
+		integer? anoNasc/data
 			[
-				dataInvalida: true
+				anoValidar: anoNasc/data
 			]
-
-		any[ diaValidar < 0 diaValidar > 31]
-			[
-				dataInvalida: true
-			]
-
-
 	]
+
+	if 	any [ anoValidar < 0 anoValidar > now/year] [dataInvalida: true]
 
 	if  dataInvalida = true
 	[
@@ -636,55 +622,3 @@ does validarData:
 			] [no-buttons]
 		]
 ]
-
-validarMes:
-[
-    xMesNasc: to-integer mesNasc/text
-
-    if any
-       [
-            xMesNasc < 0
-            xMesNasc > 12
-       ]
-    [
-        view/flags
-        [
-            title "Mês Inválido"
-            size 300x60
-            text "O mês deve ser um número entre 0 e 12"
-            return
-            at 100x30
-            button "Entendido" 100x25  bold  font-color 0.128.0
-			[
-				unview
-			]
-        ] [no-buttons]
-    ]
-]
-
-
-validarDia:
-[
-    xDiaNasc: to-integer diaNasc/text
-
-    if any
-       [
-            xDiaNasc < 0
-            xDiaNasc > 31
-       ]
-    [
-        view/flags
-        [
-            title "Dia Inválido"
-            size 300x60
-            text "O dia deve ser um número entre 0 e 31"
-            return
-            at 100x30
-            button "Entendido" 100x25  bold  font-color 0.128.0
-			[
-				unview
-			]
-        ] [no-buttons]
-    ]
-]
-
