@@ -41,17 +41,16 @@ formulario: layout [
     diaNasc: field 20
         on-enter   [set-focus mesNasc]
     text middle 10 "/"
-    mesNasc: drop-down 40
-        data ["00" "01" "02" "03" "04" "05" "06" "07" "08" "09" "10" "11" "12"]
-        on-enter   [set-focus anoNasc]
+    mesNasc: field 20
+        on-unfocus [do validarMes]
+        on-enter   [do validarMes set-focus anoNasc]
     text middle 10 "/"
     anoNasc: field 40
         on-enter [
-        do validarData
-        do etarizar
-        set-focus naturalidade
+            do etarizar
+            set-focus naturalidade
         ]
-    on-unfocus [do validarData do etarizar]
+    on-unfocus [do etarizar]
     text middle 30 "Idade"
     idade: text middle 18 ""
 	anos: text middle 30 ""
