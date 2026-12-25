@@ -13,4 +13,6 @@ do %auto.red
 
 do %crud.red
 
+do %validar.red
+
 do %formulario.red
