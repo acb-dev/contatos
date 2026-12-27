@@ -29,9 +29,27 @@ chavear: [
 
 etarizar:
 [
-    dd:   diaNasc/text
-    mm:   mesNasc/text
-    aaaa: anoNasc/text
+    numeros: charset "0123456789"
+
+    either
+
+        any[
+            not parse diaNasc/text [some numeros end]
+            not parse mesNasc/text [some numeros end]
+            not parse anoNasc/text [some numeros end]
+           ]
+
+                [
+                    dd:   "0"
+                    mm:   "0"
+                    aaaa: "0"
+                ]
+
+                [
+                    dd:   diaNasc/text
+                    mm:   mesNasc/text
+                    aaaa: anoNasc/text
+                ]
 
     either any [dd = "" dd = "0" mm = "" mm = "0" aaaa = "" aaaa = "0"]
 

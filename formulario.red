@@ -42,8 +42,7 @@ formulario: layout [
         on-enter   [set-focus mesNasc]
     text middle 10 "/"
     mesNasc: field 20
-        on-unfocus [do validarMes]
-        on-enter   [do validarMes set-focus anoNasc]
+        on-enter   [set-focus anoNasc]
     text middle 10 "/"
     anoNasc: field 40
         on-enter [
@@ -279,7 +278,11 @@ formulario: layout [
 		if	event/key = 'F1         [browse %ajuda.html]
         if	event/key = 'F2         [browse https://www.acbdev.dev.br]
         if	event/key = 'F3         [do novo]
-		if  event/key = 'F10		[do esvaziar]
+        if	event/key = 'F4         [do editar]
+        if	event/key = 'F5         [do gravar]
+        if	event/key = 'F6         [do imprimir]
+        if	event/key = 'F7         [do validarData]
+        if  event/key = 'F10		[do esvaziar]
         if  event/key = 'F11        [do restaurar]
         if  event/key = 'F12        [do excluir]
 	    ]

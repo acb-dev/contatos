@@ -1,8 +1,41 @@
 Red [ ]
 
+validarData:
+[
+	mesInvalido: false
 
+	numeros: charset "0123456789"
 
-does validarData:
+	case
+	[
+		parse mesNasc/text [some numeros end]
+			[mesValidar: to-integer mesNasc/text]
+		not parse mesNasc/text [some numeros end]
+			[mesValidar: 13]
+		mesNasc/text = ""
+			[mesValidar: 0]
+	]
+
+	if (mesValidar < 0) or (mesValidar > 12) [mesInvalido: true]
+
+	if  mesInvalido = true
+	[
+		view/flags
+			[
+				title "Mês inválido."
+				size 500x60
+				text "Mês preenchido incorretamente. Gentileza verificar."
+				return
+				at 200x30
+				button "Entendido" 100x25  bold  font-color 0.128.0
+				[
+					unview
+				]
+			] [no-buttons]
+	]
+]
+
+does validarData_bak:
 [
 	dataInvalida: false
 
@@ -96,35 +129,3 @@ validarAno:
 		]
 ]
 
-validarMes:
-[
-	mesInvalido: false
-
-	numeros: charset "0123456789"
-
-	either parse mesNasc/text [some numeros end]
-	[
-		mesValidar: to-integer mesNasc/text
-	]
-	[
-		either mesNasc/text = ""  [mesValidar: 0] [mesValidar: 13]
-	]
-
-	if (mesValidar < 0) or (mesValidar > 12) [mesInvalido: true]
-
-	if  mesInvalido = true
-	[
-		view/flags
-			[
-				title "Mês inválido."
-				size 500x60
-				text "Mês preenchido incorretamente. Gentileza verificar."
-				return
-				at 200x30
-				button "Entendido" 100x25  bold  font-color 0.128.0
-				[
-					unview
-				]
-			] [no-buttons]
-	]
-]
