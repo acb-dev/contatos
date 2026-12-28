@@ -26,6 +26,16 @@ validarData:
 			[anoValidar: 0]
 	]
 
+	case
+	[
+		parse diaNasc/text [some numeros end]
+			[diaValidar: to-integer diaNasc/text]
+		not parse diaNasc/text [some numeros end]
+			[diaValidar: 32]
+		diaNasc/text = ""
+			[diaValidar: 0]
+	]
+
 	if
 		any
 			[
@@ -33,6 +43,8 @@ validarData:
 				(mesValidar > 12)
 				(anoValidar <  0)
 				(anoValidar > now/year)
+				(diaValidar <  0)
+				(diaValidar > 31)
 			]
 		[
 			dataInvalida: true
