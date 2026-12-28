@@ -2,7 +2,7 @@ Red [ ]
 
 validarData:
 [
-	mesInvalido: false
+	dataInvalida: false
 
 	numeros: charset "0123456789"
 
@@ -16,15 +16,37 @@ validarData:
 			[mesValidar: 0]
 	]
 
-	if (mesValidar < 0) or (mesValidar > 12) [mesInvalido: true]
+	case
+	[
+		parse anoNasc/text [some numeros end]
+			[anoValidar: to-integer anoNasc/text]
+		not parse anoNasc/text [some numeros end]
+			[anoValidar: now/year + 1]
+		anoNasc/text = ""
+			[anoValidar: 0]
+	]
 
-	if  mesInvalido = true
+	if
+		any
+			[
+				(mesValidar <  0)
+				(mesValidar > 12)
+				(anoValidar <  0)
+				(anoValidar > now/year)
+			]
+		[
+			dataInvalida: true
+		]
+
+	;if (mesValidar < 0) or (mesValidar > 12) [dataInvalida: true]
+
+	if  dataInvalida = true
 	[
 		view/flags
 			[
-				title "Mês inválido."
+				title "Data de nascimento inválida."
 				size 500x60
-				text "Mês preenchido incorretamente. Gentileza verificar."
+				text "Data de nascimento preenchida incorretamente. Gentileza verificar."
 				return
 				at 200x30
 				button "Entendido" 100x25  bold  font-color 0.128.0
