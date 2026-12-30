@@ -1,3 +1,16 @@
+case
+	[
+		parse diaNasc/text [some numeros end]
+			[diaValidar: to-integer diaNasc/text]
+		not parse diaNasc/text [some numeros end]
+			[diaValidar: 32]
+		diaNasc/text = ""
+			[diaValidar: 0]
+	]
+
+
+[diaValidar: to-integer diaNasc/text]
+
 
 validarMes:
 [

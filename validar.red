@@ -6,6 +6,8 @@ validarData:
 
 	numeros: charset "0123456789"
 
+
+
 	case
 	[
 		parse mesNasc/text [some numeros end]
@@ -18,22 +20,34 @@ validarData:
 
 	case
 	[
+		parse diaNasc/text [some numeros end]
+
+			[
+				diaValidar: to-integer diaNasc/text
+				do validarDia
+			]
+
+
+
+
+
+
+		not parse diaNasc/text [some numeros end]
+			[diaValidar: 32]
+		diaNasc/text = ""
+			[diaValidar: 0]
+	]
+
+
+
+	case
+	[
 		parse anoNasc/text [some numeros end]
 			[anoValidar: to-integer anoNasc/text]
 		not parse anoNasc/text [some numeros end]
 			[anoValidar: now/year + 1]
 		anoNasc/text = ""
 			[anoValidar: 0]
-	]
-
-	case
-	[
-		parse diaNasc/text [some numeros end]
-			[diaValidar: to-integer diaNasc/text]
-		not parse diaNasc/text [some numeros end]
-			[diaValidar: 32]
-		diaNasc/text = ""
-			[diaValidar: 0]
 	]
 
 	if
@@ -49,8 +63,6 @@ validarData:
 		[
 			dataInvalida: true
 		]
-
-	;if (mesValidar < 0) or (mesValidar > 12) [dataInvalida: true]
 
 	if  dataInvalida = true
 	[
@@ -68,6 +80,23 @@ validarData:
 			] [no-buttons]
 	]
 ]
+
+validarDia:
+[
+	case
+	[
+		(mesValidar = 4) and (diaValidar > 30)
+			[diaValidar: 32]
+		(mesValidar = 4) and (diaValidar > 31)
+			[diaValidar: to-integer diaNasc/text]
+	]
+]
+
+
+
+
+
+
 
 does validarData_bak:
 [
