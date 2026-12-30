@@ -109,3 +109,28 @@ case/all
         on-enter   [do validarMes set-focus anoNasc]
         on-unfocus [do validarMes]
 
+
+case
+	[
+		(mesValidar = 4) and (diaValidar > 30)
+			[diaValidar: 32]
+		(mesValidar = 4) and (diaValidar > 31)
+			[diaValidar: to-integer diaNasc/text]
+		(mesValidar = 6) and (diaValidar > 30)
+			[diaValidar: 32]
+		(mesValidar = 6) and (diaValidar > 31)
+			[diaValidar: to-integer diaNasc/text]
+		(mesValidar = 9) and (diaValidar > 30)
+			[diaValidar: 32]
+		(mesValidar = 9) and (diaValidar > 31)
+			[diaValidar: to-integer diaNasc/text]
+		(mesValidar = 11) and (diaValidar > 30)
+			[diaValidar: 32]
+		(mesValidar = 11) and (diaValidar > 31)
+			[diaValidar: to-integer diaNasc/text]
+		any [(mesValidar = 2) (bissexto = true) (to-integer diaNasc/text > 29)]
+			[diaValidar = 32]
+		any [(mesValidar = 2) (bissexto = false) (to-integer diaNasc/text > 28)]
+			[diaValidar = 32]
+	]
+

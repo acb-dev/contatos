@@ -2,11 +2,10 @@ Red [ ]
 
 validarData:
 [
+
 	dataInvalida: false
 
 	numeros: charset "0123456789"
-
-
 
 	case
 	[
@@ -20,34 +19,25 @@ validarData:
 
 	case
 	[
-		parse diaNasc/text [some numeros end]
-
-			[
-				diaValidar: to-integer diaNasc/text
-				do validarDia
-			]
-
-
-
-
-
-
-		not parse diaNasc/text [some numeros end]
-			[diaValidar: 32]
-		diaNasc/text = ""
-			[diaValidar: 0]
-	]
-
-
-
-	case
-	[
 		parse anoNasc/text [some numeros end]
 			[anoValidar: to-integer anoNasc/text]
 		not parse anoNasc/text [some numeros end]
 			[anoValidar: now/year + 1]
 		anoNasc/text = ""
 			[anoValidar: 0]
+	]
+
+	case
+	[
+		parse diaNasc/text [some numeros end]
+			[
+				diaValidar: to-integer diaNasc/text
+				do validarDia
+			]
+		not parse diaNasc/text [some numeros end]
+			[diaValidar: 32]
+		diaNasc/text = ""
+			[diaValidar: 0]
 	]
 
 	if
@@ -83,13 +73,41 @@ validarData:
 
 validarDia:
 [
+
 	case
 	[
 		(mesValidar = 4) and (diaValidar > 30)
 			[diaValidar: 32]
-		(mesValidar = 4) and (diaValidar > 31)
-			[diaValidar: to-integer diaNasc/text]
+		(mesValidar = 6) and (diaValidar > 30)
+			[diaValidar: 32]
+		(mesValidar = 9) and (diaValidar > 30)
+			[diaValidar: 32]
+		(mesValidar = 11) and (diaValidar > 30)
+			[diaValidar: 32]
+		mesValidar = 2
+			[do validarDiaFevereiro]
 	]
+]
+
+validarDiaFevereiro:
+[
+bissexto: false
+
+either(anoValidar // 4) > 0
+[bissexto: false]
+[
+	either (anoValidar // 100) > 0
+	[bissexto: true]
+	[if (anoValidar // 400) = 0 [bissexto: true]]
+]
+
+case
+[
+	(bissexto = true) and (diaValidar > 29)
+		[diaValidar: 32]
+	(bissexto = false) and (diaValidar > 28)
+		[diaValidar: 32]
+]
 ]
 
 
