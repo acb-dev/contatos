@@ -2,7 +2,6 @@ Red [ ]
 
 validarData:
 [
-
 	dataInvalida: false
 
 	numeros: charset "0123456789"
@@ -110,103 +109,41 @@ case
 ]
 ]
 
-
-
-
-
-
-
-does validarData_bak:
+validarCEP:
 [
-	dataInvalida: false
+	cepInvalido: false
+	digitosCEP: charset "0123456789"
+
 
 	case
 	[
-		anoNasc/data = none
-			[
-				anoValidar: 0
-			]
-		not integer? anoNasc/data
-			[
-				anoValidar: now/year + 1
-			]
-		integer? anoNasc/data
-			[
-				anoValidar: anoNasc/data
-			]
+		not parse cep1/text [some digitosCEP end]
+			[cepInvalido: true]
+		not parse cep1/text [5 digitosCEP end]
+			[cepInvalido: true]
+		not parse cep2/text [some digitosCEP end]
+			[cepInvalido: true]
+		not parse cep2/text [3 digitosCEP end]
+			[cepInvalido: true]
 	]
 
-
-	if 	any [ anoValidar < 0 anoValidar > now/year] [dataInvalida: true]
-
-	case
-	[
-		mesNasc/text = none
-			[
-				mesValidar: 0
-			]
-		not integer? mesNasc/text
-			[
-				mesValidar: now/year + 1
-			]
-		integer? mesNasc/text
-			[
-				mesValidar: anoNasc/data
-			]
-	]
-
-	if 	any [ mesValidar < 0 mesValidar > 13] [dataInvalida: true]
-
-	if  dataInvalida = true
+	if  cepInvalido = true
 	[
 		view/flags
 			[
-				title "Campo de data errado"
+				title "CEP Inválido."
 				size 500x60
-				text "Há algum dado errado em um campo de data. Gentileza verificar."
+				text "CEP preenchido incorretamente. Gentileza verificar."
 				return
 				at 200x30
 				button "Entendido" 100x25  bold  font-color 0.128.0
 				[
 					unview
-					exit
 				]
 			] [no-buttons]
-		]
+	]
+
+
+
+
 ]
-
-validarAno:
-[
-	anoInvalido: false
-
-	anoValidar: case
-		[
-			none? anoNasc/data  0
-
-			not integer? anoNasc/data now/year + 1
-
-			integer?  anoNasc/data
-		]
-
-
-
-	if 	any [ anoValidar < 0 anoValidar > now/year] [anoInvalido: true]
-
-	if  anoInvalido = true
-	[
-		view/flags
-			[
-				title "Campo de data errado"
-				size 500x60
-				text "Ano preenchido incorretamente. Gentileza verificar."
-				return
-				at 200x30
-				button "Entendido" 100x25  bold  font-color 0.128.0
-				[
-					unview
-					exit
-				]
-			] [no-buttons]
-		]
-]
-

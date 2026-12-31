@@ -282,6 +282,7 @@ formulario: layout [
         if	event/key = 'F5         [do gravar]
         if	event/key = 'F6         [do imprimir]
         if	event/key = 'F7         [do validarData]
+        if  event/key = 'F8         [do validarCEP]
         if  event/key = 'F10		[do esvaziar]
         if  event/key = 'F11        [do restaurar]
         if  event/key = 'F12        [do excluir]

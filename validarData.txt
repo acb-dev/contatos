@@ -134,3 +134,38 @@ case
 			[diaValidar = 32]
 	]
 
+
+validarAno:
+[
+	anoInvalido: false
+
+	anoValidar: case
+		[
+			none? anoNasc/data  0
+
+			not integer? anoNasc/data now/year + 1
+
+			integer?  anoNasc/data
+		]
+
+
+
+	if 	any [ anoValidar < 0 anoValidar > now/year] [anoInvalido: true]
+
+	if  anoInvalido = true
+	[
+		view/flags
+			[
+				title "Campo de data errado"
+				size 500x60
+				text "Ano preenchido incorretamente. Gentileza verificar."
+				return
+				at 200x30
+				button "Entendido" 100x25  bold  font-color 0.128.0
+				[
+					unview
+					exit
+				]
+			] [no-buttons]
+		]
+]
