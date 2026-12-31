@@ -5,7 +5,7 @@ formulario: layout [
     size 1000x510
     space 3x3
     below
-    titulo: h5 middle 900 "Cadastro de Contatos"
+    titulo: h5 middle 900 "Cadastro de Contatos."
     across
     button "Novo"        [do novo]
 	button "Consultar"   [do consultar]
@@ -38,10 +38,10 @@ formulario: layout [
     feminino:  radio "Feminino"
     return
     text middle "Nascimento(dd/mm/aaaa)"
-    diaNasc: field 20
+    diaNasc: field 20 
         on-enter   [set-focus mesNasc]
     text middle 10 "/"
-    mesNasc: field 20
+    mesNasc: field 20 
         on-enter   [set-focus anoNasc]
     text middle 10 "/"
     anoNasc: field 40

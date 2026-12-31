@@ -1,19 +1,21 @@
 Red [ ]
 
 novo:
-[
+[	
 	eNovo: true
 	podeFoto: false
-	titulo/text: "Cadastre o novo contato"
+	titulo/text: "Novo cadastro em andamento."
 	do limpar
 	numRegistro/text: to-string do numerar
-	chavePrimaria/text: do chavear
-	nome/enabled?: true
-	do habilitar
+	chavePrimaria/text: do chavear	
+	do preencherZeros
+	nome/enabled?: true	
+	do habilitar	
 ]
 
 consultar:
 [
+	titulo/text: "Consulta em andamento."
 	eNovo: false
 	do limpar
 	preFicha: request-file/title/file/filter "Escolha o contato" %"./reg/" [ "Contatos" "*.ficha"]
@@ -30,7 +32,7 @@ consultar:
 
 
 gravar:
-[
+[	
 	if nome/text = "" 
 	[
 		view/flags 
@@ -49,6 +51,27 @@ gravar:
 	]
 
 	if nome/text = "" [exit]	
+
+	do validarDataGravar
+	do validarCEPGravar
+	case
+	[
+		dataInvalida = true
+			[
+				do avisoDataInvalida
+				exit
+			]			
+		cepInvalido = true
+			[
+				do avisoCepInvalido
+				exit
+			]	
+		(dataInvalida = true) and (cepInvalido = true)
+			[
+				do avisoDataCepInvalidos
+				exit
+			]	
+	]
 	
 	nomeArquivo: rejoin ["./reg/"nome/text".ficha"]
 
@@ -134,10 +157,12 @@ gravar:
 	podeFoto: true
 	show formulario
 	do desabilitar
+	titulo/text: "Cadastro de Contatos."
 ]
 
 excluir:
 [
+	titulo/text: "Exclusão em andamento."
 	view/flags
 	[
 		title "Exclusão de Contato"
@@ -193,7 +218,8 @@ excluir:
 				unview
 			]
 	 
-	] [modal no-min]	
+	] [modal no-min]
+	titulo/text: "Cadastro de Contatos."
 ]
 
 restaurar:
@@ -273,6 +299,7 @@ esvaziar:
 
 editar:
 [
+	titulo/text: "Edição em andamento."
 	eNovo: false
 	do habilitar
 ]	
@@ -486,6 +513,16 @@ carregarFotoLixeira:
 
 ]
 
+preencherZeros:
+[	
+	diaNasc/text: "00"
+	mesNasc/text: "00"
+	anoNasc/text: "0000"
+	cep1/text: "00000"
+	cep2/text: "000"
+]
+
+
 navegar: func [x]
 [
 nRegistros: read/lines %./cfg/indice.cfg
@@ -547,6 +584,7 @@ do desabilitar
 
 imprimir:
 [
+	titulo/text: "Impressão em andamento."
 
 	xsexo:   case
 			[
@@ -579,4 +617,6 @@ imprimir:
 
 
 	call "notepad.exe /p .\temp\relatorio.txt"
+
+	titulo/text: "Cadastro de Contatos."
 ]
